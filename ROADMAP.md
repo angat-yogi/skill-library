@@ -30,6 +30,7 @@ Organize skills into connectors, campaigns, identity profiles, virtual appliance
 | Identity profile setup | Configure authoritative sources, identity attributes, correlation, and lifecycle considerations. | Draft |
 | Virtual appliance setup | Plan deployment, cluster connectivity, and operational checks for VAs. | Planned |
 | ISC debugging | Diagnose symptoms using redacted evidence and connector-specific documentation. | Planned |
+| Configuration promotion | Plan dependency-aware migration, cutover controls, validation, and recovery. | Draft; inventory diff prototype |
 
 ## Home management and STLC ideas
 
