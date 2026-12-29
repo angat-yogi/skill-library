@@ -1,10 +1,12 @@
 import importlib.util
 import os
 import pathlib
+import sys
 import unittest
 from unittest.mock import patch
 
 FILE = pathlib.Path(__file__).resolve().parents[1] / 'server.py'
+sys.path.insert(0, str(FILE.parent))
 spec = importlib.util.spec_from_file_location('server', FILE)
 server = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(server)

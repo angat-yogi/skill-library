@@ -5,13 +5,13 @@ This is not a production hosting or multi-user authorization solution.
 from __future__ import annotations
 
 import hmac
-import os
 from typing import Any
 
 import uvicorn
 from starlette.responses import PlainTextResponse
 
 from server import mcp
+from token_provider import secret
 
 
 class BearerGate:
@@ -39,4 +39,4 @@ def create_app(token: str) -> BearerGate:
 
 if __name__ == "__main__":
     # Explicit loopback binding prevents accidental public exposure during local tests.
-    uvicorn.run(create_app(os.environ.get("MCP_INSPECTOR_ACCESS_KEY", "")), host="127.0.0.1", port=8000, access_log=False)
+    uvicorn.run(create_app(secret("MCP_INSPECTOR_ACCESS_KEY")), host="127.0.0.1", port=8000, access_log=False)

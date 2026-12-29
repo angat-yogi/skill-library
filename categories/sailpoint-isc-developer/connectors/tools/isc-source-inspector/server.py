@@ -10,6 +10,8 @@ import httpx
 from mcp.server.fastmcp import FastMCP
 from mcp.types import ToolAnnotations
 
+from token_provider import provider, secret
+
 mcp = FastMCP("SailPoint ISC Source Inspector")
 READ_ONLY = ToolAnnotations(readOnlyHint=True, destructiveHint=False, openWorldHint=True)
 SOURCE_ID = re.compile(r"^[A-Za-z0-9_-]{1,128}$")
@@ -24,15 +26,16 @@ def select(data: dict[str, Any], keys: tuple[str, ...]) -> dict[str, Any]:
 
 def config() -> tuple[str, str]:
     base = os.getenv("SAILPOINT_BASE_URL", "").rstrip("/")
-    token = os.getenv("SAILPOINT_ACCESS_TOKEN", "")
     parsed = urlsplit(base)
     host = (parsed.hostname or "").lower()
     if (parsed.scheme != "https" or not host.endswith(".api.identitynow.com")
             or host == "api.identitynow.com" or parsed.path or parsed.query or parsed.fragment
             or parsed.username or parsed.password or parsed.port not in (None, 443)):
         raise ValueError("Set SAILPOINT_BASE_URL to your HTTPS tenant API origin (tenant.api.identitynow.com).")
-    if not token or "\n" in token or "\r" in token:
-        raise ValueError("Set SAILPOINT_ACCESS_TOKEN to a valid short-lived bearer token.")
+    if os.getenv("SAILPOINT_ACCESS_TOKEN") or os.getenv("SAILPOINT_ACCESS_TOKEN_FILE"):
+        token = secret("SAILPOINT_ACCESS_TOKEN")
+    else:
+        token = provider.get(base)
     return base, token
 
 
