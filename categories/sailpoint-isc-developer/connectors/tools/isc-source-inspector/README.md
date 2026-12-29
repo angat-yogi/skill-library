@@ -12,6 +12,12 @@ Use Python 3.10 or later (see installed MCP SDK requirements) and install `requi
 
 Do not expose this stdio server directly to the internet or deploy a shared HTTP wrapper without independently implemented authentication, authorization, encryption, tenant isolation, and secret handling. Hub source deployment and transport compatibility have not been validated. Review official docs and authorization before connecting.
 
+## Local HTTP authentication test
+
+`http_server.py` is a loopback-only development adapter. It requires an `MCP_INSPECTOR_ACCESS_KEY` environment variable containing a randomly generated ASCII bearer key of at least 32 characters. Provide it through a local secret manager or client environment; do not commit it. Run `python http_server.py` and connect a compatible client to `http://127.0.0.1:8000/mcp` with `Authorization: Bearer <key>`. The server refuses missing or incorrect keys and remains bound to loopback. This key protects the local MCP endpoint; it is separate from the SailPoint access token. It is a single shared key, not OAuth, per-user access, or a hosted authorization system. HTTP traffic is unencrypted; do not proxy or expose this development adapter publicly.
+
+Automated tests exercise the local bearer gate, MCP initialization, input validation, and output filtering using synthetic data. They do not validate a hosted deployment, real SailPoint credentials, permissions, or Hub compatibility. A tenant and a hosting provider's verified access controls and secret management are required before those can be tested.
+
 ## Official references
 
 - [Sources API](https://developer.sailpoint.com/docs/api/sources/)
