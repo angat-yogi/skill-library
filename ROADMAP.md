@@ -19,9 +19,9 @@ Financial and fitness products should clearly state their scope, preserve user p
 
 Aim for one small, useful skill per day when time permits. Before a listing, run realistic examples, document observed limitations, and review the marketplace's current terms. Prioritize customer feedback over a fixed release count.
 
-## SailPoint ISC Developer Skills / Connector
+## SailPoint ISC Developer Skills
 
-Build focused skills separately, grounded in current SailPoint documentation and tailored to the tenant and product features in use. Each needs its own realistic evaluation before release.
+Organize skills into connectors, campaigns, identity profiles, virtual appliances, and debugging. Build focused skills separately, grounded in current SailPoint documentation and tailored to the tenant and product features in use. Each needs its own realistic evaluation before release.
 
 | Skill | Scope | Status |
 | --- | --- | --- |
