@@ -27,7 +27,7 @@ Organize skills into connectors, campaigns, identity profiles, virtual appliance
 | --- | --- | --- |
 | Connector configuration | Configure and validate ISC sources using connector-specific guidance. | Draft |
 | Campaign setup | Plan and configure access certification campaigns and reviewers. | Hub v1.0.0; format validated |
-| Identity profile setup | Configure authoritative sources, identity attributes, correlation, and lifecycle considerations. | Planned |
+| Identity profile setup | Configure authoritative sources, identity attributes, correlation, and lifecycle considerations. | Draft |
 | Virtual appliance setup | Plan deployment, cluster connectivity, and operational checks for VAs. | Planned |
 | ISC debugging | Diagnose symptoms using redacted evidence and connector-specific documentation. | Planned |
 

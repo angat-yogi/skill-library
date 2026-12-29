@@ -21,6 +21,7 @@ Coding covers work on code; software development covers the broader product deli
 
 | Product | Type | Outcome | Status |
 | --- | --- | --- | --- |
+| [ISC Identity Profile Setup](categories/sailpoint-isc-developer/identity-profiles/skills/isc-identity-profile-setup/SKILL.md) | Skill | Plan identity profiles, mappings, correlation, and lifecycle settings. | Draft; format validated |
 | [ISC Campaign Setup](categories/sailpoint-isc-developer/campaigns/skills/isc-campaign-setup/SKILL.md) | Skill | Plan and review certification campaign scope, reviewers, schedule, and remediation. | Hub v1.0.0; format validated |
 | [ISC Source Inspector](categories/sailpoint-isc-developer/connectors/tools/isc-source-inspector/README.md) | MCP tool server | Inspect source summaries, health, and schemas using read-only API calls. | Local prototype; not connected |
 | [ISC Connector Configuration](categories/sailpoint-isc-developer/connectors/skills/isc-connector-configuration/SKILL.md) | Skill | Plan and review source connector configuration using official documentation. | Hub v1.0.0; format validated |
