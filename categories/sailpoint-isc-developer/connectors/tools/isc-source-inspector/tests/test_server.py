@@ -43,5 +43,31 @@ class SourceInspectorTests(unittest.TestCase):
             self.assertEqual(server.get_source_health('1'), {'id':'1','health':{'healthy':False,'status':'ERROR'}})
 
 
+class HttpRequestTests(unittest.TestCase):
+    def test_read_only_request_and_sensitive_output_filtering(self):
+        import httpx
+        received = []
+        def handle(request):
+            received.append(request)
+            return httpx.Response(200, json={'id': 's1', 'name': 'Test', 'connectorAttributes': {'password': 'hidden'}})
+        original_client = httpx.Client
+        def client(**kwargs):
+            return original_client(transport=httpx.MockTransport(handle), **kwargs)
+        with patch.dict(os.environ, {'SAILPOINT_BASE_URL': 'https://example.api.identitynow.com', 'SAILPOINT_ACCESS_TOKEN': 'synthetic'}, clear=True), patch.object(server.httpx, 'Client', side_effect=client):
+            self.assertEqual(server.get_source('s1'), {'id': 's1', 'name': 'Test'})
+        self.assertEqual(received[0].method, 'GET')
+        self.assertEqual(received[0].url.path, '/sources/v1/s1')
+        self.assertEqual(received[0].headers['authorization'], 'Bearer synthetic')
+
+    def test_rejects_oversized_response_and_does_not_follow_redirect(self):
+        import httpx
+        original_client = httpx.Client
+        for response in (httpx.Response(200, content=b'x' * 2_000_001), httpx.Response(302, headers={'Location': 'https://evil.example/'})):
+            def client(**kwargs):
+                return original_client(transport=httpx.MockTransport(lambda request: response), **kwargs)
+            with self.subTest(status=response.status_code), patch.dict(os.environ, {'SAILPOINT_BASE_URL': 'https://example.api.identitynow.com', 'SAILPOINT_ACCESS_TOKEN': 'synthetic'}, clear=True), patch.object(server.httpx, 'Client', side_effect=client), self.assertRaises(ValueError):
+                server.get_source('s1')
+
+
 if __name__ == '__main__':
     unittest.main()

@@ -18,6 +18,8 @@ Do not expose this stdio server directly to the internet or deploy a shared HTTP
 
 Automated tests exercise the local bearer gate, MCP initialization, input validation, and output filtering using synthetic data. They do not validate a hosted deployment, real SailPoint credentials, permissions, or Hub compatibility. A tenant and a hosting provider's verified access controls and secret management are required before those can be tested.
 
+See [SANDBOX-TEST.md](SANDBOX-TEST.md) for the planned tenant verification steps.
+
 ## MCP Market hosting status
 
 Target: MCP Market Hub. The source is public, but Hub deployment, transport, per-user access controls, variable encryption, secret isolation, TLS termination, and token handling have not been verified for this server. The loopback HTTP adapter is not production hosting or an OAuth resource server. Do not expose it or place a tenant credential in Hub until these controls are established and tested. No tenant or Hub secret has been configured.

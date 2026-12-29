@@ -1,6 +1,7 @@
 """Read-only SailPoint ISC source inspection over MCP stdio."""
 from __future__ import annotations
 
+import json
 import os
 import re
 from typing import Any
@@ -43,12 +44,18 @@ def fetch(path: str, params: dict[str, Any] | None = None) -> Any:
     base, token = config()
     try:
         with httpx.Client(timeout=20.0, follow_redirects=False, trust_env=False) as client:
-            response = client.get(base + path, params=params, headers={"Authorization": f"Bearer {token}", "Accept": "application/json"})
-            if response.status_code != 200:
-                raise ValueError(f"SailPoint returned HTTP {response.status_code}; verify permissions, endpoint availability, and rate limits.")
-            if len(response.content) > 2_000_000:
-                raise ValueError("SailPoint response exceeded the 2 MB limit.")
-            return response.json()
+            with client.stream("GET", base + path, params=params, headers={"Authorization": f"Bearer {token}", "Accept": "application/json"}) as response:
+                if response.status_code != 200:
+                    raise ValueError(f"SailPoint returned HTTP {response.status_code}; verify permissions, endpoint availability, and rate limits.")
+                content = bytearray()
+                for chunk in response.iter_bytes():
+                    content.extend(chunk)
+                    if len(content) > 2_000_000:
+                        raise ValueError("SailPoint response exceeded the 2 MB limit.")
+                try:
+                    return json.loads(content)
+                except (ValueError, UnicodeDecodeError):
+                    raise ValueError("SailPoint returned invalid JSON.") from None
     except (httpx.HTTPError, ValueError) as exc:
         if isinstance(exc, ValueError):
             raise
