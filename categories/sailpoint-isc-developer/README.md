@@ -4,7 +4,7 @@ Each area groups its own skills and evaluations. Skills should consult current, 
 
 | Area | Scope | Status |
 | --- | --- | --- |
-| [Connectors](connectors/) | Source configuration, aggregation, and provisioning | Connector configuration skill drafted |
+| [Connectors](connectors/) | Source configuration, aggregation, and provisioning | Connector configuration skill and local source inspector prototype |
 | [Campaigns](campaigns/) | Access certification campaign setup | Planned |
 | [Identity profiles](identity-profiles/) | Identity attributes, authoritative sources, and lifecycle setup | Planned |
 | [Virtual appliances](virtual-appliances/) | VA deployment, clusters, connectivity, and operations | Planned |
